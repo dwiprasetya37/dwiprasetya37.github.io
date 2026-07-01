@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media KKA - 4 Pilar Berpikir Komputasional | SDN 3 MADE</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2D2A5A;
+    --paper:#FFF8EC;
+  }
+  html,body{font-family:'Nunito',sans-serif; background:var(--paper); color:var(--ink); scroll-behavior:smooth;}
+  .font-display{font-family:'Baloo 2', sans-serif;}
+
+  /* Custom scrollbar for a friendlier feel */
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:#FFF8EC;}
+  ::-webkit-scrollbar-thumb{background:#FFC93C; border-radius:10px;}
+
+  .page{display:none;}
+  .page.active{display:block; animation:fadeSlide .45s ease;}
+  @keyframes fadeSlide{from{opacity:0; transform:translateY(14px);} to{opacity:1; transform:translateY(0);}}
+
+  .pillar-card{transition:transform .25s ease, box-shadow .25s ease;}
+  .pillar-card:hover{transform:translateY(-6px) rotate(-0.3deg);}
+
+  .detail-panel{max-height:0; overflow:hidden; transition:max-height .5s ease, padding .5s ease, opacity .4s ease; opacity:0;}
+  .detail-panel.open{max-height:800px; opacity:1;}
+
+  .flip-icon{transition:transform .3s ease;}
+  .rotate-open{transform:rotate(180deg);}
+
+  @keyframes pop{0%{transform:scale(.85); opacity:0;} 60%{transform:scale(1.05);} 100%{transform:scale(1); opacity:1;}}
+  .pop-in{animation:pop .35s cubic-bezier(.34,1.56,.64,1);}
+
+  @keyframes shakeX{
+    10%,90%{transform:translateX(-2px);}
+    20%,80%{transform:translateX(4px);}
+    30%,50%,70%{transform:translateX(-8px);}
+    40%,60%{transform:translateX(8px);}
+  }
+  .shake{animation:shakeX .5s;}
+
+  @keyframes correctPulse{
+    0%{box-shadow:0 0 0 0 rgba(34,197,94,.55);}
+    70%{box-shadow:0 0 0 18px rgba(34,197,94,0);}
+    100%{box-shadow:0 0 0 0 rgba(34,197,94,0);}
+  }
+  .correct-pulse{animation:correctPulse .7s ease-out;}
+
+  .progress-fill{transition:width .4s ease;}
+
+  .confetti{position:fixed; top:-20px; z-index:60; border-radius:2px; pointer-events:none;}
+  @keyframes fall{
+    to{transform:translateY(105vh) rotate(540deg); opacity:.2;}
+  }
+
+  .badge-num{font-family:'Baloo 2', sans-serif;}
+
+  .nav-btn.active-nav{background:var(--ink); color:#fff;}
+
+  .float-anim{animation:floaty 3.4s ease-in-out infinite;}
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- ================= HEADER ================= -->
+<header class="sticky top-0 z-50 bg-[var(--ink)] text-white shadow-lg">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <img src="LOGO.jpg" alt="Logo SDN 3 MADE" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white object-contain p-1 shadow-md border-2 border-[#FFC93C]" onerror="this.style.display='none'">
+      <div>
+        <h1 class="font-display font-bold text-base sm:text-xl leading-tight">Media KKA - SDN 3 MADE</h1>
+        <p class="text-[11px] sm:text-xs text-indigo-200 -mt-0.5">Koding &amp; Kecerdasan Artifisial · Kelas 5</p>
+      </div>
+    </div>
+    <nav class="flex items-center gap-1.5 sm:gap-2 bg-white/10 rounded-full p-1">
+      <button id="nav-belajar" onclick="goTo('belajar')" class="nav-btn active-nav flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full font-display font-semibold text-xs sm:text-sm transition">
+        <span>📚</span><span class="hidden sm:inline">Ruang Belajar</span><span class="sm:hidden">Belajar</span>
+      </button>
+      <button id="nav-kuis" onclick="goTo('kuis')" class="nav-btn flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full font-display font-semibold text-xs sm:text-sm transition">
+        <span>🎮</span><span class="hidden sm:inline">Tantangan Kuis</span><span class="sm:hidden">Kuis</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+
+  <!-- ================= HALAMAN 1: RUANG BELAJAR ================= -->
+  <section id="page-belajar" class="page active">
+
+    <div class="text-center mb-10">
+      <span class="inline-block bg-[#FFC93C] text-[var(--ink)] font-display font-bold px-4 py-1 rounded-full text-sm mb-3 shadow">✨ Ayo Berpetualang!</span>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[var(--ink)] mb-3">4 Pilar Berpikir Komputasional</h2>
+      <p class="max-w-xl mx-auto text-slate-600 text-sm sm:text-base">Klik salah satu kartu di bawah ini untuk membuka rahasia setiap pilar, lengkap dengan contoh keren dari kehidupan sehari-hari! 🚀</p>
+    </div>
+
+    <div id="pillar-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+      <!-- Cards will be injected by JS -->
+    </div>
+
+    <div class="mt-10 bg-white border-2 border-dashed border-[#FFC93C] rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left shadow-sm">
+      <div class="text-5xl float-anim">🤖</div>
+      <div class="flex-1">
+        <p class="font-display font-bold text-lg text-[var(--ink)]">Sudah paham semua pilarnya?</p>
+        <p class="text-slate-600 text-sm">Uji kehebatanmu di Tantangan Kuis dan kumpulkan skor terbaik!</p>
+      </div>
+      <button onclick="goTo('kuis')" class="shrink-0 bg-gradient-to-r from-[#FF6B6B] to-[#FFA36B] hover:brightness-105 active:scale-95 transition text-white font-display font-bold px-6 py-3 rounded-2xl shadow-lg">
+        Mulai Kuis →
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= HALAMAN 2: TANTANGAN KUIS ================= -->
+  <section id="page-kuis" class="page">
+
+    <!-- Intro Kuis -->
+    <div id="quiz-intro" class="text-center max-w-lg mx-auto py-6">
+      <div class="text-6xl mb-4">🎯</div>
+      <h2 class="font-display font-extrabold text-3xl text-[var(--ink)] mb-2">Tantangan Kuis</h2>
+      <p class="text-slate-600 mb-6 text-sm sm:text-base">5 soal seru menantimu. Jawab dengan teliti, kumpulkan skor tertinggi, dan buktikan kamu Jagoan Berpikir Komputasional!</p>
+      <button onclick="startQuiz()" class="bg-gradient-to-r from-[#6C63FF] to-[#8F7BFF] hover:brightness-105 active:scale-95 transition text-white font-display font-bold text-lg px-8 py-3.5 rounded-2xl shadow-lg">
+        🚀 Mulai Sekarang
+      </button>
+    </div>
+
+    <!-- Kuis Berjalan -->
+    <div id="quiz-play" class="hidden max-w-2xl mx-auto">
+      <div class="flex items-center justify-between mb-3 gap-3">
+        <div class="flex-1">
+          <div class="flex justify-between text-xs font-bold text-slate-500 mb-1">
+            <span id="quiz-progress-label">Soal 1 dari 5</span>
+            <span id="quiz-score-label" class="text-[var(--ink)]">Skor: 0</span>
+          </div>
+          <div class="w-full bg-indigo-100 rounded-full h-3 overflow-hidden">
+            <div id="progress-bar" class="progress-fill bg-gradient-to-r from-[#6C63FF] to-[#FF6B6B] h-3 rounded-full" style="width:20%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="question-card" class="bg-white rounded-3xl shadow-xl border-2 border-indigo-100 p-5 sm:p-7">
+        <p id="question-text" class="font-display font-bold text-lg sm:text-xl text-[var(--ink)] mb-5 leading-snug"></p>
+        <div id="options-container" class="grid grid-cols-1 gap-3"></div>
+        <p id="feedback-text" class="mt-4 font-display font-bold text-center text-base hidden"></p>
+      </div>
+
+      <div class="flex justify-end mt-4">
+        <button id="next-btn" onclick="nextQuestion()" class="hidden bg-[var(--ink)] hover:brightness-110 active:scale-95 transition text-white font-display font-bold px-6 py-3 rounded-2xl shadow-md">
+          Soal Berikutnya →
+        </button>
+      </div>
+    </div>
+
+    <!-- Hasil Kuis -->
+    <div id="quiz-result" class="hidden max-w-lg mx-auto text-center py-6">
+      <div id="result-emoji" class="text-7xl mb-3">🏆</div>
+      <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[var(--ink)] mb-1">Kuis Selesai!</h2>
+      <p id="result-message" class="text-slate-600 mb-5"></p>
+      <div class="bg-white rounded-3xl shadow-lg border-2 border-[#FFC93C] p-6 mb-6">
+        <p class="text-sm text-slate-500 font-semibold">Skor Akhir Kamu</p>
+        <p id="final-score" class="font-display font-extrabold text-5xl text-[var(--ink)] mt-1">0 / 100</p>
+        <p id="final-correct" class="text-sm text-slate-500 mt-2"></p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="startQuiz()" class="bg-gradient-to-r from-[#FF6B6B] to-[#FFA36B] hover:brightness-105 active:scale-95 transition text-white font-display font-bold px-6 py-3 rounded-2xl shadow-lg">
+          🔁 Main Lagi
+        </button>
+        <button onclick="goTo('belajar')" class="bg-white border-2 border-[var(--ink)] text-[var(--ink)] hover:bg-indigo-50 active:scale-95 transition font-display font-bold px-6 py-3 rounded-2xl">
+          📚 Ulas Materi
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-[var(--ink)] text-indigo-100 mt-6">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <p class="text-xs sm:text-sm text-indigo-300">© 2026 SDN 3 MADE · Media Pembelajaran KKA Kelas 5</p>
+    <div class="flex items-center gap-3">
+      <img src="DWI.jpg" alt="Foto Dwi Erdian Prasetya" class="w-9 h-9 rounded-full object-cover border-2 border-[#FFC93C]" onerror="this.style.display='none'">
+      <p class="text-xs sm:text-sm font-semibold">Dikembangkan oleh: <span class="text-white">DWI ERDIAN PRASETYA</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ DATA MATERI ============ */
+const pillars = [
+  {
+    id: 'dekomposisi',
+    icon: '🧩',
+    color: 'from-[#FF8A5B] to-[#FF6B6B]',
+    ring: 'border-[#FF6B6B]',
+    title: 'Dekomposisi',
+    short: 'Memecah masalah besar menjadi bagian-bagian kecil yang lebih mudah.',
+    detail: 'Dekomposisi artinya membagi satu masalah besar menjadi beberapa bagian kecil, supaya lebih mudah diselesaikan satu per satu.',
+    example: 'Contoh: Saat kamu ingin membersihkan kamar yang berantakan, kamu membaginya menjadi tugas kecil: merapikan buku, melipat baju, menyapu lantai, dan membuang sampah. Setiap tugas kecil jadi lebih ringan dikerjakan!'
+  },
+  {
+    id: 'pola',
+    icon: '🔍',
+    color: 'from-[#4ECDC4] to-[#2FB6A9]',
+    ring: 'border-[#2FB6A9]',
+    title: 'Pengenalan Pola',
+    short: 'Menemukan kesamaan atau kemiripan dari beberapa hal.',
+    detail: 'Pengenalan pola adalah kemampuan menemukan hal-hal yang sama atau mirip pada suatu masalah, sehingga kita bisa menggunakan cara yang sama untuk menyelesaikannya.',
+    example: 'Contoh: Kamu sadar bahwa jadwal piket kelas selalu berulang setiap 6 hari sekali. Dengan mengenali pola ini, kamu bisa menebak kapan giliranmu piket lagi tanpa perlu bertanya ke guru.'
+  },
+  {
+    id: 'abstraksi',
+    icon: '🎯',
+    color: 'from-[#A78BFA] to-[#8F7BFF]',
+    ring: 'border-[#8F7BFF]',
+    title: 'Abstraksi',
+    short: 'Fokus pada hal penting dan mengabaikan detail yang tidak perlu.',
+    detail: 'Abstraksi artinya memilih informasi yang paling penting saja, dan mengabaikan detail-detail kecil yang tidak berpengaruh, supaya masalah lebih sederhana.',
+    example: 'Contoh: Peta rute bus sekolah hanya menampilkan nama halte dan urutannya, tanpa menggambar setiap rumah, pohon, atau toko di sepanjang jalan. Ini memudahkan kita membaca peta dengan cepat.'
+  },
+  {
+    id: 'algoritma',
+    icon: '📝',
+    color: 'from-[#FFC93C] to-[#FFA84C]',
+    ring: 'border-[#FFA84C]',
+    title: 'Algoritma',
+    short: 'Langkah-langkah runtut untuk menyelesaikan suatu masalah.',
+    detail: 'Algoritma adalah kumpulan langkah-langkah yang berurutan dan jelas untuk menyelesaikan suatu masalah atau melakukan suatu tugas, dari awal sampai selesai.',
+    example: 'Contoh: Resep membuat mi instan punya langkah pasti: (1) rebus air, (2) masukkan mi, (3) tunggu 3 menit, (4) tiriskan, (5) tambahkan bumbu, (6) aduk rata. Jika urutannya diubah, hasilnya bisa berantakan!'
+  }
+];
+
+const grid = document.getElementById('pillar-grid');
+pillars.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = `pillar-card bg-white rounded-3xl shadow-md border-2 ${p.ring} overflow-hidden`;
+  card.innerHTML = `
+    <button onclick="toggleDetail('${p.id}')" class="w-full text-left p-5 sm:p-6 flex items-start gap-4">
+      <div class="shrink-0 w-14 h-14 rounded-2xl bg-gradient-to-br ${p.color} flex items-center justify-center text-3xl shadow-inner">${p.icon}</div>
+      <div class="flex-1">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display font-bold text-lg text-[var(--ink)]">${i+1}. ${p.title}</h3>
+          <span id="icon-${p.id}" class="flip-icon text-[var(--ink)] text-xl">⌄</span>
+        </div>
+        <p class="text-slate-600 text-sm mt-1">${p.short}</p>
+      </div>
+    </button>
+    <div id="detail-${p.id}" class="detail-panel px-5 sm:px-6">
+      <div class="border-t border-dashed border-slate-200 pt-4 pb-5 space-y-3">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wide text-slate-400 mb-1">Penjelasan</span>
+          <p class="text-slate-700 text-sm leading-relaxed">${p.detail}</p>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-wide text-amber-600 mb-1">💡 Contoh di Kehidupan Sehari-hari</span>
+          <p class="text-slate-700 text-sm leading-relaxed">${p.example}</p>
+        </div>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+function toggleDetail(id){
+  const panel = document.getElementById(`detail-${id}`);
+  const icon = document.getElementById(`icon-${id}`);
+  const isOpen = panel.classList.contains('open');
+  // close all others first
+  pillars.forEach(p => {
+    document.getElementById(`detail-${p.id}`).classList.remove('open');
+    document.getElementById(`icon-${p.id}`).classList.remove('rotate-open');
+  });
+  if(!isOpen){
+    panel.classList.add('open');
+    icon.classList.add('rotate-open');
+  }
+}
+
+/* ============ NAVIGASI SPA ============ */
+function goTo(page){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(`page-${page}`).classList.add('active');
+  document.getElementById('nav-belajar').classList.toggle('active-nav', page === 'belajar');
+  document.getElementById('nav-kuis').classList.toggle('active-nav', page === 'kuis');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============ DATA KUIS ============ */
+const questions = [
+  {
+    text: 'Andi ingin membuat kue ulang tahun yang besar. Ia membaginya menjadi beberapa tahap: menyiapkan bahan, mengaduk adonan, memanggang, lalu menghias kue. Andi sedang menerapkan pilar...',
+    options: ['Pengenalan Pola', 'Dekomposisi', 'Abstraksi', 'Algoritma'],
+    correct: 1,
+    explain: 'Benar! Membagi masalah besar (membuat kue) menjadi bagian-bagian kecil adalah Dekomposisi.'
+  },
+  {
+    text: 'Setiap hari Senin kamu selalu memakai seragam merah putih. Saat kamu menyadari kebiasaan yang berulang ini, kamu sedang menerapkan pilar...',
+    options: ['Dekomposisi', 'Algoritma', 'Pengenalan Pola', 'Abstraksi'],
+    correct: 2,
+    explain: 'Tepat! Menemukan kejadian yang berulang atau mirip adalah ciri khas Pengenalan Pola.'
+  },
+  {
+    text: 'Peta jalur bus sekolah hanya menampilkan nama-nama halte penting, tanpa menggambar setiap rumah atau pohon di sepanjang jalan. Ini adalah contoh penerapan pilar...',
+    options: ['Algoritma', 'Abstraksi', 'Dekomposisi', 'Pengenalan Pola'],
+    correct: 1,
+    explain: 'Tepat sekali! Memilih informasi penting dan mengabaikan detail kecil adalah Abstraksi.'
+  },
+  {
+    text: 'Resep memasak mi instan yang berurutan: rebus air, masukkan mi, tunggu 3 menit, tiriskan, lalu tambahkan bumbu, merupakan contoh dari...',
+    options: ['Abstraksi', 'Pengenalan Pola', 'Algoritma', 'Dekomposisi'],
+    correct: 2,
+    explain: 'Betul! Langkah-langkah runtut untuk menyelesaikan suatu tugas disebut Algoritma.'
+  },
+  {
+    text: 'Manakah pasangan pilar dan definisinya yang PALING TEPAT?',
+    options: [
+      'Algoritma - memecah masalah besar menjadi bagian kecil',
+      'Dekomposisi - menemukan kemiripan pada beberapa hal',
+      'Abstraksi - fokus pada hal penting dan mengabaikan detail yang tidak perlu',
+      'Pengenalan Pola - menuliskan langkah-langkah runtut'
+    ],
+    correct: 2,
+    explain: 'Tepat! Abstraksi adalah fokus pada hal penting dan mengabaikan detail yang tidak diperlukan.'
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let correctCount = 0;
+let answered = false;
+
+function startQuiz(){
+  currentQ = 0; score = 0; correctCount = 0; answered = false;
+  document.getElementById('quiz-intro').classList.add('hidden');
+  document.getElementById('quiz-result').classList.add('hidden');
+  document.getElementById('quiz-play').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered = false;
+  const q = questions[currentQ];
+  document.getElementById('quiz-progress-label').textContent = `Soal ${currentQ+1} dari ${questions.length}`;
+  document.getElementById('quiz-score-label').textContent = `Skor: ${score}`;
+  document.getElementById('progress-bar').style.width = `${((currentQ)/questions.length)*100}%`;
+  document.getElementById('question-text').textContent = q.text;
+
+  const feedback = document.getElementById('feedback-text');
+  feedback.classList.add('hidden');
+  feedback.textContent = '';
+
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.classList.add('hidden');
+  nextBtn.textContent = currentQ === questions.length - 1 ? 'Lihat Hasil →' : 'Soal Berikutnya →';
+
+  const optWrap = document.getElementById('options-container');
+  optWrap.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn text-left w-full flex items-center gap-3 bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-100 rounded-2xl px-4 py-3 transition font-semibold text-slate-700 pop-in';
+    btn.style.animationDelay = `${idx * 0.06}s`;
+    btn.innerHTML = `<span class="badge-num shrink-0 w-8 h-8 rounded-full bg-white border-2 border-indigo-200 flex items-center justify-center font-bold text-[var(--ink)] text-sm">${letters[idx]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(idx, btn);
+    optWrap.appendChild(btn);
+  });
+
+  const card = document.getElementById('question-card');
+  card.classList.remove('pop-in');
+  void card.offsetWidth;
+  card.classList.add('pop-in');
+}
+
+function selectAnswer(idx, btnEl){
+  if(answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const allBtns = document.querySelectorAll('#options-container .option-btn');
+
+  allBtns.forEach(b => b.onclick = null);
+
+  const feedback = document.getElementById('feedback-text');
+  feedback.classList.remove('hidden');
+
+  if(idx === q.correct){
+    score += 20;
+    correctCount++;
+    btnEl.classList.remove('bg-indigo-50','border-indigo-100');
+    btnEl.classList.add('bg-green-100','border-green-400','correct-pulse');
+    feedback.textContent = '🎉 Benar! ' + q.explain;
+    feedback.className = 'mt-4 font-display font-bold text-center text-base text-green-600';
+    launchConfetti();
+  } else {
+    btnEl.classList.remove('bg-indigo-50','border-indigo-100');
+    btnEl.classList.add('bg-red-100','border-red-400','shake');
+    allBtns[q.correct].classList.remove('bg-indigo-50','border-indigo-100');
+    allBtns[q.correct].classList.add('bg-green-100','border-green-400');
+    feedback.textContent = '❌ Belum tepat. ' + q.explain;
+    feedback.className = 'mt-4 font-display font-bold text-center text-base text-red-500';
+  }
+
+  document.getElementById('quiz-score-label').textContent = `Skor: ${score}`;
+  document.getElementById('next-btn').classList.remove('hidden');
+}
+
+function nextQuestion(){
+  currentQ++;
+  if(currentQ >= questions.length){
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult(){
+  document.getElementById('progress-bar').style.width = '100%';
+  document.getElementById('quiz-play').classList.add('hidden');
+  document.getElementById('quiz-result').classList.remove('hidden');
+
+  document.getElementById('final-score').textContent = `${score} / 100`;
+  document.getElementById('final-correct').textContent = `Kamu menjawab benar ${correctCount} dari ${questions.length} soal.`;
+
+  let emoji, msg;
+  if(score >= 80){ emoji = '🏆'; msg = 'Luar biasa! Kamu Jagoan Berpikir Komputasional!'; }
+  else if(score >= 60){ emoji = '🌟'; msg = 'Bagus sekali! Sedikit lagi jadi ahli!'; }
+  else if(score >= 40){ emoji = '💪'; msg = 'Kerja bagus, yuk pelajari lagi materinya!'; }
+  else { emoji = '📚'; msg = 'Jangan menyerah, ulas dulu Ruang Belajar ya!'; }
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-message').textContent = msg;
+
+  if(score >= 80) launchConfetti(30);
+}
+
+function launchConfetti(count = 14){
+  const colors = ['#FF6B6B','#FFC93C','#4ECDC4','#8F7BFF','#FFA84C'];
+  for(let i = 0; i < count; i++){
+    const el = document.createElement('div');
+    const size = 6 + Math.random() * 6;
+    el.className = 'confetti';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.animation = `fall ${1.6 + Math.random()*1.2}s ease-in forwards`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+}
+</script>
+</body>
+</html>
